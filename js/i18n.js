@@ -51,7 +51,7 @@ const UZ = {
   "hero.ios": "Sizda iPhone, ilova esa hozircha faqat Android uchun. Shu sahifadagi demoni koʻring.",
   "hero.alt": "UtilityMap ilovasi ekrani: Namangan xaritasida aholi signallari suv oʻchirilgan hududga birlashmoqda",
   "hero.toast": "Yaqiningizda suv oʻchgan boʻlishi mumkin. 68 nafar aholi tasdiqlamoqda",
-  "hero.cap": "Namoyish maʼlumotlari",
+  "hero.cap": "Yangi qorongʻi mavzu, namoyish maʼlumotlari",
 
   "pr.h2": "Shahar nosozliklar haqida eng oxirida biladi",
   "pr.lead": "Suv yoʻqoldi. Siz uy chatiga yozasiz, qoʻshningiz dispetcherga qoʻngʻiroq qiladi, yana kimdir mahalla guruhida soʻraydi. Umumiy manzara hech kimda yoʻq.",
@@ -75,7 +75,7 @@ const UZ = {
   "demo.maplabel": "Namangan xarita-sxemasi. Nuqta qoʻyish uchun bosing. Klaviaturada: strelkalar nishonni suradi, Enter nuqta qoʻyadi.",
   "demo.note": "Namoyish, maʼlumotlar haqiqiy emas.", "demo.scheme": "Xarita shartli: mahallalar oʻz joyida, kvartallar chizilgan.",
 
-  "f.h2": "Ilova hozir nimalarni qila oladi", "f.lead": "Suratlar ilovaning oʻzida, namoyish maʼlumotlarida olingan.",
+  "f.h2": "Ilova hozir nimalarni qila oladi", "f.lead": "Ilova ekranlari yangi qorongʻi mavzuda, namoyish maʼlumotlari bilan. Yuklab olinadigan sinov versiyasida ranglar hozircha avvalgidek.",
   "f.t1": "Butun shahar uchun bitta xarita", "f.d1": "Suv, elektr va gaz. Faqat keragini qoldirish mumkin.", "f.a1": "Suv, elektr va gaz belgilari bor shahar xaritasi",
   "f.t2": "Bir necha bosishda belgi", "f.d2": "Nuqta, tur, tavsif, rasm. Rasmdagi joylashuv maʼlumotlari oʻchiriladi.", "f.a2": "Yangi belgi shakli: tur, tavsif va rasm",
   "f.t3": "«Menda ham»", "f.d3": "Qoʻshningiz muammosini tasdiqlang va izohlarda muhokama qiling.", "f.a3": "Belgi kartasi: tasdiqlar soni, sunʼiy intellekt xulosasi, «Menda ham» tugmasi va izohlar",

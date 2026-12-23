@@ -140,7 +140,7 @@ if (sig){
   // точки взяты из приложения: 7 меток зоны «1-й и 2-й микрорайоны» в демо-данных
   const pts = [[193,445],[127,437],[246,451],[120,341],[268,455],[123,389],[285,506]];
   sig.innerHTML = `<circle class="lay app-zone" cx="195" cy="432" r="159"/>` +
-    pts.map(p => `<g transform="translate(${p[0] - 18} ${p[1] - 46}) scale(1.06)"><g class="lay pin"><path class="app-pin" d="M17 1C8.700 1 2 7.400 2 15.400 2 26 17 43 17 43s15-17 15-27.600C32 7.400 25.300 1 17 1z"/><circle cx="17" cy="15.500" r="5.500" fill="#04101f" opacity=".8"/></g></g>`).join("") +
+    pts.map(p => `<g transform="translate(${p[0] - 18} ${p[1] - 46}) scale(1.06)"><g class="lay pin"><path class="app-pin" d="M17 1C8.700 1 2 7.400 2 15.400 2 26 17 43 17 43s15-17 15-27.600C32 7.400 25.300 1 17 1z"/><use href="#i-water" x="8" y="6" width="18" height="18" fill="#fff"/></g></g>`).join("") +
     `<g transform="translate(195 612)"><g class="lay app-pill"><rect x="-122" y="-15" width="244" height="30" rx="15"/><text y="4.500"></text></g></g>`;
   const pins = $$(".pin", sig), zone = $(".app-zone", sig), pill = $(".app-pill", sig), toast = $(".app-toast");
   const on = el => el.classList.add("on");
