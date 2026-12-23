@@ -7,8 +7,8 @@ window.SITE_CONFIG = {
 
   apk: {
     url: "download/UtilityMap.apk", // путь к файлу или полная ссылка (например, на GitHub Releases)
-    version: "2.0.0-test",
-    sizeMb: 4.2,
+    version: "2.3.0-test",
+    sizeMb: 4.3,
     minAndroid: "7.0"
   },
 
