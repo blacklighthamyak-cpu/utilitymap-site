@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">UtilityMap: карта отключений воды, света и газа в Намангане</title>
+<meta name="description" content="Отметьте отключение на карте, соседи подтвердят, ИИ найдёт зону, служба проверит. Приложение для Android, бесплатно для жителей Намангана." data-i18n-attr="content:meta.desc">
+<meta name="theme-color" content="#f6ede4">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blacklighthamyak-cpu.github.io/utilitymap-site/">
+<meta property="og:site_name" content="UtilityMap">
+<meta property="og:title" content="UtilityMap: город, который видит свои проблемы">
+<meta property="og:description" content="Карта отключений воды, света и газа в Намангане. Бесплатно для жителей.">
+<!-- Если адрес сайта изменится, поменяйте его здесь и в js/config.js -->
+<meta property="og:image" content="https://blacklighthamyak-cpu.github.io/utilitymap-site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UtilityMap: карта Намангана с зоной отключения">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="js/config.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+
+<!-- Иконки: один набор, линия 1.8 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6.5 6.9 6.5 11.4A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-6.5-6.6C5.5 9.900 12 3 12 3z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M13.500 2.500 5 13.500h6L10 21.500l9-11.500h-6.200z"/></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path d="M12.500 2.500c.6 3.700 5.700 6 5.700 11.300a6.200 6.200 0 0 1-12.400 0c0-2.500 1.300-4.100 2.500-5.400.3 1.700 1 2.500 1.900 2.900-.2-3.500.6-6.500 2.300-8.800z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4.500 4v-4H4z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 2.800v5.700c0 4.600-3.200 7.900-7.500 9.500-4.300-1.600-7.500-4.900-7.500-9.500V5.800z"/><path d="m8.700 12 2.400 2.400 4.300-4.600"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.500v11.500M7 10.500l5 5 5-5M4.500 20.500h15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.500 9 5-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3.500 9.500a13 13 0 0 1 4-2.500M12 6c3.300 0 6.300 1.300 8.500 3.500M7 13.300a7.500 7.500 0 0 1 3.200-1.700M17 13.300l-.8-.7M12 18.500h.01M4 3.500l16 17"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><path d="M3.500 7.500h4l1.500-2.500h6l1.500 2.500h4v12h-17z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.300 2.400 3.500 5.300 3.500 8.500s-1.200 6.100-3.500 8.500c-2.300-2.400-3.500-5.300-3.500-8.500s1.200-6.100 3.500-8.500z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 6.500h15M9.500 6.500v-3h5v3M6.500 6.500l1 14h9l1-14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7M6.500 10v9.500h11V10"/></symbol>
+  <!-- форма знака из иконки приложения -->
+  <symbol id="logo" viewBox="30 23 48 64"><path fill="var(--logo-a)" stroke="none" d="M54 26C42.4 26 33 35 33 46.400 33 61.500 54 84 54 84s21-22.500 21-37.600C75 35 65.600 26 54 26z"/><path fill="var(--logo-b)" stroke="none" d="M54 36s-8 9.500-8 14.600c0 4.400 3.600 7.900 8 7.900s8-3.500 8-7.900C62 45.500 54 36 54 36z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>UtilityMap</a>
+    <nav class="menu" id="menu" aria-label="Меню" data-i18n-attr="aria-label:nav.label">
+      <a href="#how" data-i18n="nav.how">Как это работает</a>
+      <a href="#demo" data-i18n="nav.demo">Демо</a>
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#team" data-i18n="nav.team">Команда</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang-btn="ru" aria-pressed="true" lang="ru" title="Русский">RU</button>
+      <button type="button" data-lang-btn="uz" aria-pressed="false" lang="uz" title="Oʻzbekcha">UZ</button>
+    </div>
+    <a class="btn btn-cta btn-top" href="#download" aria-label="Скачать приложение" data-i18n-attr="aria-label:cta.app"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.short">Скачать</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <svg class="hero-map" data-city viewBox="60 60 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <ul class="legend">
+        <li class="c-water"><svg class="ic" aria-hidden="true"><use href="#i-water"/></svg><span data-i18n="type.water">Вода</span></li>
+        <li class="c-light"><svg class="ic" aria-hidden="true"><use href="#i-light"/></svg><span data-i18n="type.light">Свет</span></li>
+        <li class="c-gas"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><span data-i18n="type.gas">Газ</span></li>
+      </ul>
+      <h1 data-i18n="hero.h1">Город, который видит свои проблемы</h1>
+      <p class="lead" data-i18n="hero.lead">Карта отключений воды, света и газа в Намангане. Жители сообщают, ИИ находит зону, служба проверяет.</p>
+      <div class="btns">
+        <a class="btn btn-cta btn-big" data-apk href="download/UtilityMap.apk" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.android">Скачать для Android</span></a>
+        <a class="btn btn-line btn-big" href="#how" data-i18n="cta.how">Как это работает</a>
+      </div>
+      <p class="hero-note"><span data-i18n="hero.free">Бесплатно для жителей</span><span data-apk-min>Android 7.0+</span><span data-apk-size>4,2 МБ</span></p>
+      <p class="ios-note" id="iosNote" hidden data-i18n="hero.ios">У вас iPhone, а приложение пока есть только для Android. Посмотрите демо на этой странице.</p>
+    </div>
+    <div class="hero-phone">
+      <div class="phone" id="heroPhone">
+        <img data-shot="hero" src="assets/screens/ru/hero.webp" width="600" height="1298" fetchpriority="high" alt="Экран приложения UtilityMap: карта Намангана, на которой сигналы жителей собираются в зону отключения воды" data-i18n-attr="alt:hero.alt">
+        <svg class="hero-sig" id="heroSig" viewBox="0 0 390 844" aria-hidden="true"></svg>
+        <div class="app-toast" aria-hidden="true"><b>UtilityMap · <span data-i18n="city">Наманган</span></b><span data-i18n="hero.toast">Рядом с вами вероятное отключение воды. Подтверждают 68 жителей</span></div>
+      </div>
+      <p class="phone-cap" data-i18n="hero.cap">Демонстрационные данные</p>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="wrap problem-in">
+    <div>
+      <h2 data-i18n="pr.h2">Город узнаёт о сбоях последним</h2>
+      <p class="lead" data-i18n="pr.lead">Пропала вода. Вы пишете в чат дома, сосед звонит диспетчеру, другой спрашивает в группе района. Общей картины нет ни у кого.</p>
+      <dl class="facts">
+        <div><dt data-i18n="pr.t1">Всё разбросано</dt><dd data-i18n="pr.d1">Чаты, звонки, разговоры во дворе. Каждый знает только свой кусок.</dd></div>
+        <div><dt data-i18n="pr.t2">Это у меня или у всех?</dt><dd data-i18n="pr.d2">Кран в квартире или авария на улице: по одному сообщению не понять.</dd></div>
+      </dl>
+    </div>
+    <figure class="chats">
+      <div class="chat c1"><b data-i18n="pr.c1n">Чат дома</b><p data-i18n="pr.c1">У кого-нибудь есть вода?</p></div>
+      <div class="chat c2"><b data-i18n="pr.c2n">Группа района</b><p data-i18n="pr.c2">Воды нет. Это только у нас?</p></div>
+      <div class="chat c3"><b data-i18n="pr.c3n">Звонок диспетчеру</b><p data-i18n="pr.c3">Линия занята</p></div>
+      <div class="chat c4"><b data-i18n="pr.c4n">Чат подъезда</b><p data-i18n="pr.c4">Кто знает, когда дадут?</p></div>
+      <figcaption data-i18n="pr.cap">Примеры сообщений, не реальная переписка</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 data-i18n="how.h2">От одной метки до проверенного статуса</h2>
+    <div class="how-in">
+      <div class="how-map" aria-hidden="true">
+        <svg id="howMap" data-city viewBox="668 251 260 260" preserveAspectRatio="xMidYMid slice"></svg>
+        <p class="plate" id="howStatus"></p>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step on"><h3 data-i18n="how.t1">Житель сообщил</h3><p data-i18n="how.d1">Поставил точку на карте и выбрал: вода, свет или газ. Можно добавить описание и фото.</p></li>
+        <li class="step"><h3 data-i18n="how.t2">Соседи подтвердили</h3><p data-i18n="how.d2">Нажали «У меня тоже». Каждый житель считается один раз.</p></li>
+        <li class="step"><h3 data-i18n="how.t3">ИИ нашёл зону</h3><p data-i18n="how.d3">Когда рядом набралось три подтверждённые метки, ИИ объединил их в вероятную зону отключения.</p></li>
+        <li class="step"><h3 data-i18n="how.t4">Жители рядом узнали</h3><p data-i18n="how.d4">Телефоны поблизости получили уведомление. Радиус и типы проблем каждый выбирает сам.</p></li>
+        <li class="step"><h3 data-i18n="how.t5">Служба проверила</h3><p data-i18n="how.d5">И поставила официальный статус: авария, плановые работы или устранено. Это делает только человек из службы.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2 data-i18n="demo.h2">Попробуйте сами</h2>
+      <p class="lead" data-i18n="demo.lead">Выберите, что пропало, и нажмите на карту.</p>
+    </div>
+    <div class="demo-in">
+      <div class="demo-side">
+        <fieldset class="types" id="demoTypes">
+          <legend data-i18n="demo.what">Что случилось?</legend>
+          <label class="type t-water"><input type="radio" name="dt" value="water" checked><svg class="ic" aria-hidden="true"><use href="#i-water"/></svg><span data-i18n="type.water">Вода</span></label>
+          <label class="type t-light"><input type="radio" name="dt" value="light"><svg class="ic" aria-hidden="true"><use href="#i-light"/></svg><span data-i18n="type.light">Свет</span></label>
+          <label class="type t-gas"><input type="radio" name="dt" value="gas"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><span data-i18n="type.gas">Газ</span></label>
+        </fieldset>
+        <div class="demo-panel">
+          <p class="demo-status" id="demoStatus" role="status" aria-live="polite"></p>
+          <p class="demo-text" id="demoText"></p>
+          <ol class="demo-log" id="demoLog"></ol>
+        </div>
+        <button class="btn btn-line-light" id="demoReset" type="button" disabled data-i18n="demo.reset">Сбросить</button>
+      </div>
+      <div class="demo-mapbox">
+        <div class="demo-map" id="demoMap" tabindex="0" role="application" aria-label="Карта-схема Намангана. Нажмите, чтобы поставить точку. С клавиатуры: стрелки двигают прицел, Enter ставит точку." data-i18n-attr="aria-label:demo.maplabel">
+          <svg id="demoSvg" data-city aria-hidden="true"></svg>
+          <p class="demo-hint" id="demoHint" data-i18n="demo.hint">Нажмите на любое место</p>
+        </div>
+        <p class="demo-note"><strong data-i18n="demo.note">Демонстрация, данные не настоящие.</strong> <span data-i18n="demo.scheme">Карта условная: районы на своих местах, кварталы нарисованы.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2 data-i18n="f.h2">Что уже умеет приложение</h2>
+    <p class="lead" data-i18n="f.lead">Снимки сделаны в самом приложении, на демонстрационных данных.</p>
+    <ul class="shots">
+      <li><div class="phone"><img data-shot="map" src="assets/screens/ru/map.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Карта города с метками воды, света и газа" data-i18n-attr="alt:f.a1"></div><h3 data-i18n="f.t1">Одна карта на весь город</h3><p data-i18n="f.d1">Вода, свет и газ. Можно оставить только нужное.</p></li>
+      <li><div class="phone"><img data-shot="add" src="assets/screens/ru/add.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Форма новой метки: выбор типа, описание и фото" data-i18n-attr="alt:f.a2"></div><h3 data-i18n="f.t2">Метка за пару касаний</h3><p data-i18n="f.d2">Точка, тип, описание, фото. Данные о месте съёмки из фото удаляются.</p></li>
+      <li><div class="phone"><img data-shot="report" src="assets/screens/ru/report.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Карточка метки: число подтверждений, вывод ИИ, кнопка «У меня тоже» и комментарии" data-i18n-attr="alt:f.a3"></div><h3 data-i18n="f.t3">«У меня тоже»</h3><p data-i18n="f.d3">Подтвердите проблему соседа и обсудите её в комментариях.</p></li>
+      <li><div class="phone"><img data-shot="notify" src="assets/screens/ru/notify.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Настройки уведомлений: типы проблем, радиус, тихие часы и адреса" data-i18n-attr="alt:f.a4"></div><h3 data-i18n="f.t4">Уведомления рядом</h3><p data-i18n="f.d4">Радиус от 500 м до 5 км, адреса дома и работы, тихие часы.</p></li>
+    </ul>
+    <div class="desks">
+      <figure><img data-shot="service" src="assets/screens/ru/service.webp" width="1200" height="760" loading="lazy" decoding="async" alt="Панель службы: список зон, кнопки статусов и карта" data-i18n-attr="alt:f.a5"><figcaption><h3 data-i18n="f.t5">Панель службы</h3><p data-i18n="f.d5">Зоны, которые ждут проверки, и три кнопки: авария, плановые работы, устранено.</p></figcaption></figure>
+      <figure><img data-shot="analytics" src="assets/screens/ru/analytics.webp" width="1200" height="760" loading="lazy" decoding="async" alt="Аналитика для хокимията: отключения по районам и время устранения, демонстрационные данные" data-i18n-attr="alt:f.a6"><figcaption><h3 data-i18n="f.t6">Аналитика для хокимията</h3><p data-i18n="f.d6">Районы, время устранения, тепловая карта сигналов, выгрузка в CSV. Цифры на снимке демонстрационные.</p></figcaption></figure>
+    </div>
+    <ul class="extras">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="f.x1">Поиск по районам, улицам и домам</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="f.x2">Тёмная и светлая карта, спутник</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg><span data-i18n="f.x3">Русский и узбекский</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-offline"/></svg><span data-i18n="f.x4">Без сети видны последние данные</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="f.x5">Жалобы на ложные метки</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="f.x6">Удаление аккаунта и всех данных</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <div class="wrap">
+    <h2 data-i18n="ai.h2">ИИ находит. Решает человек.</h2>
+    <div class="ai-in">
+      <div class="ai-col">
+        <h3 data-i18n="ai.yes">Что делает ИИ</h3>
+        <ul class="marks yes">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ai.y1">Собирает близкие сигналы об одной проблеме</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ai.y2">Рисует вероятную зону отключения</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ai.y3">Коротко описывает её: районы, число жителей, радиус</span></li>
+        </ul>
+      </div>
+      <div class="ai-col">
+        <h3 data-i18n="ai.no">Чего ИИ не делает</h3>
+        <ul class="marks no">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-no"/></svg><span data-i18n="ai.n1">Не объявляет аварию</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-no"/></svg><span data-i18n="ai.n2">Не ставит официальный статус</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-no"/></svg><span data-i18n="ai.n3">Не заменяет звонок в аварийную службу</span></li>
+        </ul>
+      </div>
+      <div class="verdict">
+        <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p data-i18n="ai.rule">Официальный статус ставит только служба</p>
+      </div>
+    </div>
+    <p class="gas-warn"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><span data-i18n="ai.gas">Чувствуете запах газа? Сначала звоните 104, а уже потом ставьте метку.</span></p>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <h2 data-i18n="who.h2">Кому это полезно</h2>
+    <ul class="who-list">
+      <li><h3 data-i18n="who.t1">Жителям</h3><p data-i18n="who.d1">Сразу видно, это у вас или во всём районе, и проверила ли уже служба.</p><span class="tag" data-i18n="who.g1">Бесплатно всегда</span></li>
+      <li><h3 data-i18n="who.t2">Службам</h3><p data-i18n="who.d2">Одна зона на карте вместо десятков отдельных жалоб. Статус видят все жители рядом.</p><span class="tag" data-i18n="who.g2">Панель готова</span></li>
+      <li><h3 data-i18n="who.t3">Хокимияту</h3><p data-i18n="who.d3">Где отключают чаще и сколько ждут устранения. Без имён и адресов.</p><span class="tag" data-i18n="who.g3">Аналитика готова</span></li>
+      <li><h3 data-i18n="who.t4">Бизнесу</h3><p data-i18n="who.d4">Данные об отключениях через API и версия под своим брендом.</p><span class="tag tag-soon" data-i18n="soon">Скоро</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <h2 data-i18n="team.h2">Команда AltF4</h2>
+    <p class="lead" data-i18n="team.lead">Проект создан на хакатоне «ИИ и автоматизация», Синергия Узбекистан, декабрь 2026.</p>
+    <ul class="people">
+      <li><span class="ini" aria-hidden="true" data-i18n="team.i1">КК</span><h3 data-i18n="team.n1">Константин Коробкин</h3><p data-i18n="team.r1">Капитан</p></li>
+      <li><span class="ini" aria-hidden="true" data-i18n="team.i2">АХ</span><h3 data-i18n="team.n2">Анвар Ходжимирзаев</h3><p data-i18n="team.r2">Дизайнер</p></li>
+      <li><span class="ini" aria-hidden="true" data-i18n="team.i3">АА</span><h3 data-i18n="team.n3">Аброр Абдурахманов</h3><p data-i18n="team.r3">Программист</p></li>
+      <li><span class="ini" aria-hidden="true" data-i18n="team.i4">АМ</span><h3 data-i18n="team.n4">Абдулох Мукумджонов</h3><p data-i18n="team.r4">Программист</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-in">
+    <h2 data-i18n="faq.h2">Вопросы и ответы</h2>
+    <div class="qa">
+      <details open><summary data-i18n="faq.q1">Это бесплатно?</summary><p data-i18n="faq.a1">Да. Для жителей UtilityMap бесплатен всегда.</p></details>
+      <details><summary data-i18n="faq.q2">Кто подтверждает аварию?</summary><p data-i18n="faq.a2">Только служба. Соседи подтверждают, что проблема есть и у них, ИИ находит вероятную зону, а официальный статус ставит сотрудник службы.</p></details>
+      <details><summary data-i18n="faq.q3">Зачем нужна геолокация?</summary><p data-i18n="faq.a3">Чтобы показать, где вы на карте, и сообщать об отключениях рядом. Это по желанию: можно просто сохранить адрес дома или работы. Для уведомлений хранится одна последняя точка с точностью около 100 метров, без истории перемещений.</p></details>
+      <details><summary data-i18n="faq.q4">Нужен ли аккаунт?</summary><p data-i18n="faq.a4">Смотреть карту можно без него. Чтобы ставить метки, подтверждать, комментировать и получать уведомления, войдите по email.</p></details>
+      <details><summary data-i18n="faq.q5">Как установить APK?</summary><p><span data-i18n="faq.a5">Скачайте файл, откройте его и разрешите установку, если Android спросит.</span> <a href="#install" data-i18n="faq.a5l">Инструкция в три шага</a></p></details>
+      <details><summary data-i18n="faq.q6">Есть ли версия для iPhone?</summary><p data-i18n="faq.a6">Пока нет. Сейчас приложение работает только на Android 7.0 и новее.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <svg class="get-map" data-city viewBox="60 60 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap get-in">
+    <div class="get-main">
+      <h2 data-i18n="get.h2">Поставьте свой район на карту</h2>
+      <a class="btn btn-cta btn-huge" data-apk href="download/UtilityMap.apk" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.app">Скачать приложение</span></a>
+      <p class="apk-missing" id="apkMissing" role="status" hidden data-i18n="get.missing">Файл пока не загружен. Загляните немного позже.</p>
+      <dl class="apk">
+        <div><dt data-i18n="get.ver">Версия</dt><dd data-apk-version>2.0.0</dd></div>
+        <div><dt data-i18n="get.size">Размер</dt><dd data-apk-size>4,2 МБ</dd></div>
+        <div><dt data-i18n="get.sys">Система</dt><dd data-apk-min>Android 7.0+</dd></div>
+      </dl>
+    </div>
+    <div class="qr-box">
+      <div class="qr" id="qr"></div>
+      <p id="qrCap" data-i18n="get.qr">Откройте страницу на телефоне: наведите камеру</p>
+    </div>
+    <ol class="install" id="install">
+      <li><h3 data-i18n="get.s1">Скачайте файл</h3><p data-i18n="get.p1">Нажмите кнопку выше. Браузер сохранит UtilityMap.apk в загрузки.</p></li>
+      <li><h3 data-i18n="get.s2">Разрешите установку</h3><p data-i18n="get.p2">Откройте файл. Если Android спросит, разрешите браузеру устанавливать приложения.</p></li>
+      <li><h3 data-i18n="get.s3">Нажмите «Установить»</h3><p data-i18n="get.p3">Готово: иконка UtilityMap появится среди приложений.</p></li>
+    </ol>
+    <p class="get-note" data-i18n="get.note">Android предупреждает о любых приложениях не из Google Play. Скачивайте UtilityMap только с этого сайта.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>UtilityMap</a>
+      <p data-i18n="foot.about">Карта отключений воды, света и газа. Наманган, Узбекистан.</p>
+    </div>
+    <div>
+      <h2 class="foot-h" data-i18n="foot.contacts">Контакты</h2>
+      <ul class="contacts" data-contacts></ul>
+    </div>
+    <div>
+      <h2 class="foot-h" data-i18n="foot.project">Проект</h2>
+      <ul>
+        <li><a href="privacy.html" data-i18n="foot.privacy">Политика конфиденциальности</a></li>
+        <li><a href="#team" data-i18n="foot.team">Команда AltF4</a></li>
+        <li data-i18n="foot.hack">Хакатон «ИИ и автоматизация», Синергия Узбекистан, 2026</li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap osm" data-i18n="foot.osm">Карта на снимках и основа схемы: © участники OpenStreetMap</p>
+</footer>
+</body>
+</html>

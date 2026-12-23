@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.ptitle">Политика конфиденциальности | UtilityMap</title>
+<meta name="description" content="Какие данные собирает UtilityMap, зачем и как их удалить." data-i18n-attr="content:meta.pdesc">
+<meta name="theme-color" content="#f6ede4">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержанию</a>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.500v11.500M7 10.500l5 5 5-5M4.500 20.500h15"/></symbol>
+  <symbol id="logo" viewBox="30 23 48 64"><path fill="var(--logo-a)" d="M54 26C42.400 26 33 35 33 46.400 33 61.500 54 84 54 84s21-22.500 21-37.600C75 35 65.600 26 54 26z"/><path fill="var(--logo-b)" d="M54 36s-8 9.500-8 14.600c0 4.400 3.600 7.900 8 7.900s8-3.500 8-7.900C62 45.500 54 36 54 36z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>UtilityMap</a>
+    <nav class="menu" id="menu" aria-label="Меню" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html" data-i18n="nav.home">Главная</a>
+      <a href="index.html#how" data-i18n="nav.how">Как это работает</a>
+      <a href="index.html#faq" data-i18n="nav.faq">Вопросы</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" data-lang-btn="ru" aria-pressed="true" lang="ru" title="Русский">RU</button>
+      <button type="button" data-lang-btn="uz" aria-pressed="false" lang="uz" title="Oʻzbekcha">UZ</button>
+    </div>
+    <a class="btn btn-cta btn-top" href="index.html#download" aria-label="Скачать приложение" data-i18n-attr="aria-label:cta.app"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="cta.short">Скачать</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main" class="doc wrap">
+<article data-only="ru" lang="ru">
+  <h1>Политика конфиденциальности</h1>
+  <p class="date">Приложение UtilityMap, команда AltF4. Действует с 21 декабря 2026 года.</p>
+  <p class="short"><strong>Коротко.</strong> Мы собираем только то, без чего карта и уведомления не работают. Данные не продаём, рекламщикам не передаём, ваш адрес другим не показываем. Аккаунт и все данные можно удалить в любой момент.</p>
+
+  <h2>Что собирает приложение</h2>
+  <dl class="data">
+    <div><dt>Email и пароль</dt><dd>Для входа. Пароль хранится только в виде хеша, мы его не знаем.</dd><dd><b>Видите только вы.</b></dd></div>
+    <div><dt>Имя и аватар</dt><dd>Подпись у ваших меток и комментариев.</dd><dd><b>Видят все пользователи.</b></dd></div>
+    <div><dt>Метки</dt><dd>Тип проблемы, точка на карте, описание и фото по желанию. Фото сжимается на телефоне, данные о месте съёмки из файла удаляются.</dd><dd><b>Видят все пользователи.</b></dd></div>
+    <div><dt>Подтверждения, комментарии, жалобы</dt><dd>Чтобы понять, что проблема массовая, обсудить её и убрать ложные метки.</dd><dd><b>Комментарии видят все. Подтверждения входят в общее число. Жалобы видите вы и службы.</b></dd></div>
+    <div><dt>Мои адреса</dt><dd>Дом, работа или другое место, чтобы сообщить об отключении рядом. Точка округляется примерно до 100 метров.</dd><dd><b>Видите только вы.</b></dd></div>
+    <div><dt>Геопозиция</dt><dd>Только с вашего согласия. Для уведомлений хранится одна последняя точка с точностью около 100 метров, без истории перемещений. Точки старше 24 часов не используются. Выключите согласие, и точка удалится.</dd><dd><b>Видите только вы.</b></dd></div>
+    <div><dt>Геопозиция в фоне</dt><dd>Только с отдельного согласия, чтобы предупредить вас при закрытом приложении. Обновляется раз в 15–30 минут.</dd><dd><b>Видите только вы.</b></dd></div>
+    <div><dt>Push-токен</dt><dd>Технический адрес телефона для доставки уведомлений. Это не номер телефона.</dd><dd><b>Другим не показывается.</b></dd></div>
+    <div><dt>Настройки</dt><dd>Типы проблем, радиус, тихие часы, язык.</dd><dd><b>Видите только вы.</b></dd></div>
+  </dl>
+  <p style="margin-top:18px">Приложение не собирает номер телефона, контакты, SMS и рекламные идентификаторы. Сторонних трекеров и аналитики в нём нет.</p>
+
+  <h2>Сколько хранятся данные</h2>
+  <ul>
+    <li>Метка без подтверждений скрывается через 6 часов, подтверждённая через 24 часа без активности. Ещё через 30 дней она удаляется из базы, если не вошла в зону отключения.</li>
+    <li>Зоны и их итоги без имён остаются в статистике для хокимията.</li>
+    <li>Аккаунт хранится, пока вы его не удалите.</li>
+  </ul>
+
+  <h2>Кто обрабатывает данные</h2>
+  <ul>
+    <li>Supabase: база данных, вход и хранение фото.</li>
+    <li>Google Firebase: только доставка уведомлений.</li>
+    <li>OpenStreetMap: карта и поиск адресов. Спутниковый слой загружается с серверов Esri.</li>
+  </ul>
+  <p style="margin-top:12px">Службы и хокимият видят метки, зоны и статистику без имён. Ваш email и сохранённые адреса они не видят.</p>
+
+  <h2>Как удалить аккаунт</h2>
+  <ol>
+    <li>Войдите в приложение и нажмите на своё имя.</li>
+    <li>Внизу нажмите «Удалить аккаунт», напишите «удалить» и подтвердите.</li>
+  </ol>
+  <p style="margin-top:12px">Сразу и навсегда удаляются профиль, метки, фото, комментарии, подтверждения, жалобы, адреса, геопозиция, push-токены и настройки.</p>
+
+  <h2>Этот сайт</h2>
+  <p>Сайт не собирает личные данные и не использует аналитику. В браузере сохраняется только выбранный язык. Шрифты загружаются с Google Fonts, поэтому Google получает IP-адрес, как при любой загрузке файла. Демо на главной странице никуда ничего не отправляет.</p>
+
+  <h2>Дети</h2>
+  <p>Сервис для взрослых жителей. Если вам меньше 14 лет, пользуйтесь им вместе с родителями.</p>
+
+  <h2>Вопросы о данных</h2>
+  <ul class="contacts" data-contacts></ul>
+</article>
+
+<article data-only="uz" lang="uz">
+  <h1>Maxfiylik siyosati</h1>
+  <p class="date">UtilityMap ilovasi, AltF4 jamoasi. 2026-yil 21-dekabrdan amal qiladi.</p>
+  <p class="short"><strong>Qisqacha.</strong> Biz faqat xarita va bildirishnomalar ishlashi uchun zarur narsalarni yigʻamiz. Maʼlumotlarni sotmaymiz, reklamachilarga bermaymiz, manzilingizni boshqalarga koʻrsatmaymiz. Akkaunt va barcha maʼlumotlarni istalgan vaqtda oʻchirish mumkin.</p>
+
+  <h2>Ilova nimani yigʻadi</h2>
+  <dl class="data">
+    <div><dt>Email va parol</dt><dd>Kirish uchun. Parol faqat xesh koʻrinishida saqlanadi, biz uni bilmaymiz.</dd><dd><b>Faqat siz koʻrasiz.</b></dd></div>
+    <div><dt>Ism va avatar</dt><dd>Belgi va izohlaringiz yonidagi imzo.</dd><dd><b>Barcha foydalanuvchilar koʻradi.</b></dd></div>
+    <div><dt>Belgilar</dt><dd>Muammo turi, xaritadagi nuqta, xohishga koʻra tavsif va rasm. Rasm telefonda siqiladi, fayldagi joylashuv maʼlumotlari oʻchiriladi.</dd><dd><b>Barcha foydalanuvchilar koʻradi.</b></dd></div>
+    <div><dt>Tasdiqlar, izohlar, shikoyatlar</dt><dd>Muammo ommaviy ekanini tushunish, muhokama qilish va yolgʻon belgilarni olib tashlash uchun.</dd><dd><b>Izohlarni hamma koʻradi. Tasdiqlar umumiy songa kiradi. Shikoyatlarni siz va xizmatlar koʻradi.</b></dd></div>
+    <div><dt>Mening manzillarim</dt><dd>Yaqin atrofdagi oʻchirilish haqida xabar berish uchun uy, ish yoki boshqa joy. Nuqta taxminan 100 metrgacha yaxlitlanadi.</dd><dd><b>Faqat siz koʻrasiz.</b></dd></div>
+    <div><dt>Joylashuv</dt><dd>Faqat roziligingiz bilan. Bildirishnomalar uchun taxminan 100 metr aniqlikdagi bitta oxirgi nuqta saqlanadi, harakatlar tarixi yoʻq. 24 soatdan eski nuqta ishlatilmaydi. Rozilikni oʻchirsangiz, nuqta oʻchiriladi.</dd><dd><b>Faqat siz koʻrasiz.</b></dd></div>
+    <div><dt>Fondagi joylashuv</dt><dd>Faqat alohida rozilik bilan, ilova yopiq boʻlganda ham ogohlantirish uchun. Har 15–30 daqiqada yangilanadi.</dd><dd><b>Faqat siz koʻrasiz.</b></dd></div>
+    <div><dt>Push-token</dt><dd>Bildirishnomani yetkazish uchun telefonning texnik manzili. Bu telefon raqami emas.</dd><dd><b>Boshqalarga koʻrsatilmaydi.</b></dd></div>
+    <div><dt>Sozlamalar</dt><dd>Muammo turlari, radius, tinch soatlar, til.</dd><dd><b>Faqat siz koʻrasiz.</b></dd></div>
+  </dl>
+  <p style="margin-top:18px">Ilova telefon raqami, kontaktlar, SMS va reklama identifikatorlarini yigʻmaydi. Unda uchinchi tomon trekerlari va analitikasi yoʻq.</p>
+
+  <h2>Maʼlumotlar qancha saqlanadi</h2>
+  <ul>
+    <li>Tasdiqlanmagan belgi 6 soatdan keyin, tasdiqlangani faollik boʻlmasa 24 soatdan keyin yashiriladi. Oʻchirilish hududiga kirmagan boʻlsa, yana 30 kundan soʻng bazadan oʻchiriladi.</li>
+    <li>Hududlar va ularning natijalari ismlarsiz hokimiyat statistikasida qoladi.</li>
+    <li>Akkaunt siz oʻchirmaguningizcha saqlanadi.</li>
+  </ul>
+
+  <h2>Maʼlumotlarni kim qayta ishlaydi</h2>
+  <ul>
+    <li>Supabase: maʼlumotlar bazasi, kirish va rasmlarni saqlash.</li>
+    <li>Google Firebase: faqat bildirishnomalarni yetkazish.</li>
+    <li>OpenStreetMap: xarita va manzil qidiruvi. Sunʼiy yoʻldosh qatlami Esri serverlaridan yuklanadi.</li>
+  </ul>
+  <p style="margin-top:12px">Xizmatlar va hokimiyat belgilar, hududlar va ismlarsiz statistikani koʻradi. Emailingiz va saqlangan manzillaringizni koʻrmaydi.</p>
+
+  <h2>Akkauntni qanday oʻchirish mumkin</h2>
+  <ol>
+    <li>Ilovaga kiring va ismingizni bosing.</li>
+    <li>Pastda «Akkauntni oʻchirish» tugmasini bosing, «oʻchirish» deb yozing va tasdiqlang.</li>
+  </ol>
+  <p style="margin-top:12px">Profil, belgilar, rasmlar, izohlar, tasdiqlar, shikoyatlar, manzillar, joylashuv, push-tokenlar va sozlamalar darhol va butunlay oʻchiriladi.</p>
+
+  <h2>Ushbu sayt</h2>
+  <p>Sayt shaxsiy maʼlumotlarni yigʻmaydi va analitikadan foydalanmaydi. Brauzerda faqat tanlangan til saqlanadi. Shriftlar Google Fonts’dan yuklanadi, shuning uchun har qanday fayl yuklanganidek, Google IP-manzilni oladi. Bosh sahifadagi demo hech qayerga hech narsa yubormaydi.</p>
+
+  <h2>Bolalar</h2>
+  <p>Xizmat katta yoshdagi aholi uchun. Agar 14 yoshga toʻlmagan boʻlsangiz, ota-onangiz bilan birga foydalaning.</p>
+
+  <h2>Maʼlumotlar haqida savollar</h2>
+  <ul class="contacts" data-contacts></ul>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>UtilityMap</a>
+      <p data-i18n="foot.about">Карта отключений воды, света и газа. Наманган, Узбекистан.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
